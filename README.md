@@ -20,8 +20,16 @@ Torchvision downloads EMNIST into `data/` on first use. The Letters split contai
 
 ## Data partition
 
-The classifier and basic GAN train on 112,320 images across all 26 letters. A seeded split reserves 480 images per letter (12,480 total) for validation. The classifier with the highest validation accuracy is evaluated on the untouched official test split. Checkpoints for this split use a separate Drive folder.
+The classifier and basic GAN train on 112,320 images across all 26 letters. A seeded split reserves 480 images per letter (12,480 total) for validation. The classifier with the highest validation accuracy is evaluated on the untouched official test split.
 
 The future one-shot GAN must train from scratch on A-T. U-W are reserved for development and X-Z for final evaluation. Only the independent evaluation classifier can see all letters in that experiment.
+
+## Checkpoints and experiment results
+
+Run from the project root. With a local kernel, each run writes directly to `checkpoints/run_<timestamp>/`. With a Colab kernel, the same path is on the temporary server. Google Drive is optional and is never mounted by this notebook.
+
+1. With `TRAIN = True`, the latest model and optimizer states are updated each epoch. At epochs 10, 20 and 30 of a 30-epoch run, the notebook saves separate GAN weights, sample grids, plots and a row in `trials.csv`.
+2. In VS Code, refresh the Colab file panel, right-click `checkpoints/run_<timestamp>.zip` and choose **Download...**. Extract the archive at the local repository root. Each archive contains all completed intervals for that run. Download before the remote session ends.
+3. For local evaluation, select a local kernel, set `TRAIN = False` and run the notebook. To evaluate remotely in a fresh session, first upload the extracted run under `checkpoints/`. Loading does not resume training.
 
 Use the notebook’s **Trials and errors** table to document each experiment, including failed runs, what changed and how the results informed the next attempt.
