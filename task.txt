@@ -1,0 +1,7 @@
+The goal of this project is to implement and train a Generative Adversarial Network (GAN) capable of generating images of handwritten letters using the EMNIST Letters dataset. Depending on the target grade, you will extend the basic GAN to support conditional generation and generation of previously unseen letters from a single example.
+
+Grade 3.0 at most - Basic GAN
+Grade 4.0 at most - Allow the user to specify a letter and generate images of that letter.
+Grade 5.0 at most - Extend your solution to generate images of a letter that was not included in the GAN's training data, given only one example of that letter at generation time.
+
+Developed using Jupyter notebook. We need to mention trials and errors during development.
